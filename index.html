@@ -58,10 +58,6 @@
           <a href="#contact" class="btn btn-ghost">Get in touch</a>
         </div>
         </div>
-        <figure class="hero-portrait">
-          <span class="ring" aria-hidden="true"></span>
-          <img src="assets/portrait.webp" alt="Illustrated portrait of Linesh Thirumangalath" width="640" height="640" />
-        </figure>
       </div>
 
       <a href="#about" class="scroll-hint" aria-label="Scroll to about"><span></span></a>
@@ -114,14 +110,12 @@
         <div class="blog-bar">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="blog-url">blog.linesh.in</span>
-          <a class="btn btn-ghost btn-sm" id="blogLink" href="http://blog.linesh.in/" target="_blank" rel="noopener">Open in new tab ↗</a>
+          <a class="btn btn-ghost btn-sm" id="blogLink" href="http://blog.linesh.in/" target="_blank" rel="noopener">Visit blog ↗</a>
         </div>
-        <div class="blog-frame">
-          <iframe id="blogFrame" title="Linesh's blog" loading="lazy" referrerpolicy="no-referrer"></iframe>
-          <div class="blog-fallback">
-            <p>Stories, ideas and notes from Linesh.</p>
-            <a class="btn btn-primary" href="http://blog.linesh.in/" target="_blank" rel="noopener">Read the blog ↗</a>
-          </div>
+        <ul class="posts" id="posts" aria-live="polite"></ul>
+        <div class="blog-empty" id="blogEmpty">
+          <p>Stories, ideas and notes from Linesh.</p>
+          <a class="btn btn-primary" id="blogLink2" href="http://blog.linesh.in/" target="_blank" rel="noopener">Read the blog ↗</a>
         </div>
       </div>
     </section>
