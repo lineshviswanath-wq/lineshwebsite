@@ -4,7 +4,7 @@
  */
 window.SITE = {
   name: "Linesh Thirumangalath",
-  headline: "Chief Strategy Officer · Finch Innovate",
+  headline: "Building Products. Shaping Markets. Driving Growth.",
   roles: ["Product Strategy", "Fintech Strategy", "Go-to-Market", "Product Positioning", "Customer Experience", "Digital Growth", "AI for Product & Marketing"],
   passions: ["Bibliophile", "Cinephile"],
   industries: ["BFSI", "Retail", "Digital Learning", "Digital Media & Entertainment"],
