@@ -14,12 +14,12 @@ window.SITE = {
   phone: "+91 98474 94637",
   phoneRaw: "+919847494637",
   aiMvp: "https://masterclass.linesh.in/",
-  blog: "https://blog.linesh.in/",
+  blog: "http://blog.linesh.in/",
   social: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/linesh-thirumangalath-a6605621/" },
     { label: "Facebook", url: "https://www.facebook.com/linesh.viswanath" },
     { label: "Instagram", url: "https://www.instagram.com/linesh_stories/" },
-    { label: "Blog", url: "https://blog.linesh.in/" }
+    { label: "Blog", url: "http://blog.linesh.in/" }
   ],
 
   // Career arc shown above the timeline, oldest to newest

@@ -27,6 +27,11 @@
   $("#year").textContent = new Date().getFullYear();
   $("#aiMvpLink").href = S.aiMvp;
   $("#blogLink").href = S.blog;
+  // An http:// blog can't be embedded in an https:// page (browsers block mixed content),
+  // so show the "Read the blog" panel instead of a broken frame.
+  const frame = $("#blogFrame");
+  if (location.protocol === "https:" && S.blog.startsWith("http:")) frame.remove();
+  else frame.src = S.blog;
   $("#emailValue").textContent = S.email;
   $("#emailValue").href = "mailto:" + S.email;
   $("#phoneValue").textContent = S.phone;
