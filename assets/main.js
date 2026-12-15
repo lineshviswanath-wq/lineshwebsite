@@ -18,7 +18,8 @@
 
   /* ---------- Static content ---------- */
   const pills = (id, items) => $(id).append(...items.map((t) => el("li", { text: t })));
-  pills("#roleChips", S.roles);
+  $("#heroLede").textContent = S.lede;
+  $("#bio").textContent = S.bio;
   pills("#aboutRoles", S.roles);
   pills("#aboutIndustries", S.industries);
   pills("#aboutPassions", S.passions);
@@ -98,7 +99,7 @@
               el("h3", { class: "tl-company", text: j.company }),
               el("p", { class: "tl-place", text: j.place })
             ]),
-            j.current ? el("span", { class: "badge", text: "Current" }) : el("span", { class: "phase", text: j.phase })
+            j.current ? el("span", { class: "badge", text: "Current role" }) : null
           ]),
           el("ul", { class: "tl-roles" },
             j.roles.map((r) => el("li", {}, [el("strong", { text: r.title }), el("span", { text: r.dates })]))

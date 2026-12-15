@@ -5,6 +5,8 @@
 window.SITE = {
   name: "Linesh Thirumangalath",
   headline: "Building Products. Shaping Markets. Driving Growth.",
+  lede: "Chief Strategy Officer at Finch Innovate. 20 years turning technology into banking, fintech and customer experiences that scale.",
+  bio: "I lead strategy, product innovation and market intelligence at Finch Innovate. My path runs from software engineering, through a decade of IT and digital transformation at Wonderla, to digital banking at ESAF and banking solutions leadership at Speridian.",
   roles: ["Product Strategy", "Fintech Strategy", "Go-to-Market", "Product Positioning", "Customer Experience", "Digital Growth", "AI for Product & Marketing"],
   passions: ["Bibliophile", "Cinephile"],
   industries: ["BFSI", "Retail", "Digital Learning", "Digital Media & Entertainment"],
