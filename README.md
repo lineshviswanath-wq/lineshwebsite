@@ -25,3 +25,11 @@ add it under Pages → Custom domain and point the DNS records at GitHub Pages.
 Project and gallery images currently load from the existing Google Sites image URLs.
 If those ever break, cards fall back to an icon. For a permanent fix, save the images
 into `assets/img/` and update the `img` paths in `assets/data.js`.
+
+## Blog
+
+New posts are written on this site; older ones stay on blog.linesh.in.
+
+To add a post:
+1. Copy `blog/when-my-concern-becomes-everyones-concern/` to `blog/<new-slug>/` and replace the text, title, meta tags and images.
+2. Add an entry at the top of `window.POSTS` in `assets/posts.js` (slug, title, subtitle, date, read time, tags, thumbnail image). The home page and `blog/` list pick it up automatically.
