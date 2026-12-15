@@ -18,7 +18,7 @@
 
   /* ---------- Static content ---------- */
   const pills = (id, items) => $(id).append(...items.map((t) => el("li", { text: t })));
-  pills("#roleChips", [...S.roles, ...S.passions]);
+  pills("#roleChips", S.roles);
   pills("#aboutRoles", S.roles);
   pills("#aboutIndustries", S.industries);
   pills("#aboutPassions", S.passions);
@@ -38,8 +38,6 @@
   // "All" shows each project once (some appear under more than one area).
   const seen = new Set();
   const allUnique = all.filter((p) => { const k = p.title.toLowerCase(); return seen.has(k) ? false : seen.add(k); });
-  $("#statProjects").textContent = allUnique.length + "+";
-  $("#statDomains").textContent = S.categories.length;
 
   const filters = $("#filters");
   const grid = $("#projectGrid");

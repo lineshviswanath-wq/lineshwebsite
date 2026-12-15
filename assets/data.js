@@ -6,9 +6,9 @@
 const G = "https://lh7-us.googleusercontent.com/sitesv-images-rt/";
 
 window.SITE = {
-  name: "Linesh Viswanathan",
+  name: "Linesh Thirumangalath",
   logo: G + "APXyLQc395jv1SkD3d-SupPX6XquLm0SzeLRO5giXgor21saUJw01fNGF2fqo8AK-RmZc6G9py64r8JyM-g92uIUjK9g3yy1Tjk5kA-UYVagYKIUIXrVACbpjefabjpqd7tSWUUS7x6Yc2wLLis_bns8Vz_1LpYKfuXYSRN77LM1jOpFOaWBGsJL9xlbxoRaIjY=w400",
-  roles: ["Product Enthusiast", "Design Thinker", "Customer Experience Strategy", "AI Driven MVP"],
+  roles: ["Product Strategy", "Fintech Strategy", "Go-to-Market", "Product Positioning", "Customer Experience", "Digital Growth", "AI for Product & Marketing"],
   passions: ["Bibliophile", "Cinephile"],
   industries: ["BFSI", "Retail", "Digital Learning", "Digital Media & Entertainment"],
   // TODO: complete the second half of the quote from the original site.
