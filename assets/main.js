@@ -19,6 +19,27 @@
   /* ---------- Static content ---------- */
   const pills = (id, items) => $(id).append(...items.map((t) => el("li", { text: t })));
   $("#heroLede").textContent = S.lede;
+  $("#infoRole").textContent = S.infoRole;
+
+  /* ---------- Info popover ---------- */
+  const info = $(".info"), infoBtn = $("#infoBtn");
+  const setInfo = (open) => { info.classList.toggle("open", open); infoBtn.setAttribute("aria-expanded", String(open)); };
+  infoBtn.addEventListener("click", (e) => { e.stopPropagation(); setInfo(!info.classList.contains("open")); });
+  document.addEventListener("click", (e) => { if (!info.contains(e.target)) setInfo(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setInfo(false); });
+
+  /* ---------- AI utilities ---------- */
+  const ICONS = {
+    qr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"/></svg>'
+  };
+  $("#utilGrid").append(...S.utilities.map((u) => {
+    const ico = el("span", { class: "util-ico" }); ico.innerHTML = ICONS[u.icon] || "";
+    return el("li", {}, el("a", { class: "util glass", href: u.url, target: "_blank", rel: "noopener" }, [
+      ico,
+      el("span", { class: "util-body" }, [el("strong", { text: u.title }), el("span", { text: u.desc })]),
+      el("span", { class: "util-go", "aria-hidden": "true", text: "↗" })
+    ]));
+  }));
   $("#bio").textContent = S.bio;
   pills("#aboutRoles", S.roles);
   pills("#aboutIndustries", S.industries);

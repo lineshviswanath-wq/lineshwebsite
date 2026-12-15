@@ -193,6 +193,33 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800; letter-spacing:
 .cta::before { content: ""; position: absolute; width: 380px; height: 380px; right: -100px; top: -160px; background: var(--grad); filter: blur(70px); opacity: .35; border-radius: 50%; pointer-events: none; }
 .cta > * { position: relative; }
 
+/* ---------- Info popover ---------- */
+.hero-card { position: relative; }
+.info { position: absolute; top: clamp(18px, 3vw, 32px); right: clamp(18px, 3vw, 32px); z-index: 5; }
+.info-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: var(--text); border: 1px solid var(--border-hi); background: rgba(255,255,255,.08); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background .25s, transform .25s var(--ease), box-shadow .25s; }
+.info-btn svg { width: 22px; height: 22px; }
+.info-btn:hover, .info.open .info-btn { background: rgba(255,255,255,.16); box-shadow: 0 0 0 6px rgba(34,211,238,.15); }
+.info-card { position: absolute; top: calc(100% + 12px); right: 0; width: min(300px, 80vw); padding: 18px; display: flex; gap: 16px; align-items: center; opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.98); transform-origin: top right; transition: opacity .25s, transform .25s var(--ease), visibility .25s; background: rgba(22, 20, 48, .82); }
+.info:hover .info-card, .info.open .info-card, .info-btn:focus-visible + .info-card { opacity: 1; visibility: visible; transform: none; }
+.info-card img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; flex: none; padding: 3px; background: var(--grad); }
+.info-name { margin: 0; font-family: "Unbounded", "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: .92rem; line-height: 1.25; }
+.info-role { margin: 4px 0 8px; color: var(--muted); font-size: .84rem; line-height: 1.4; }
+.info-link { font-size: .84rem; font-weight: 600; color: var(--accent-2); }
+
+/* ---------- AI utilities ---------- */
+.utilities { margin-top: 28px; }
+.sub-head { font-size: 1.15rem; font-weight: 700; margin: 0 0 16px; }
+.util-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.util { display: flex; align-items: center; gap: 16px; padding: 20px 22px; transition: transform .3s var(--ease), border-color .3s, background .3s; }
+.util:hover { transform: translateY(-3px); border-color: var(--border-hi); }
+.util-ico { width: 48px; height: 48px; flex: none; border-radius: 14px; display: grid; place-items: center; background: var(--grad); color: #0b0b1a; }
+.util-ico svg { width: 26px; height: 26px; }
+.util-body { display: grid; gap: 2px; flex: 1; }
+.util-body strong { font-weight: 700; }
+.util-body span { color: var(--muted); font-size: .9rem; }
+.util-go { font-size: 1.1rem; color: var(--muted); transition: transform .25s var(--ease), color .25s; }
+.util:hover .util-go { color: var(--text); transform: translate(2px, -2px); }
+
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .contact-card { padding: 26px; display: flex; flex-direction: column; gap: 6px; position: relative; transition: transform .35s var(--ease), border-color .3s; }
@@ -232,6 +259,7 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800; letter-spacing:
 }
 @media (max-width: 760px) {
   .menu-btn { display: block; }
+  .hero .eyebrow { margin-right: 50px; }
   .pill-list { gap: 8px; }
   .pill-list li { padding: 7px 12px; font-size: .86rem; border-radius: 10px; }
   .quote { margin-top: 36px; padding-left: 18px; }
