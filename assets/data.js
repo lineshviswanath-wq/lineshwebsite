@@ -16,7 +16,6 @@ window.SITE = {
   phone: "+91 98474 94637",
   phoneRaw: "+919847494637",
   aiMvp: "https://masterclass.linesh.in/",
-  infoRole: "Product, fintech and growth strategist",
   utilities: [
     { title: "QR Code Generator", desc: "Generate QR codes in seconds.", url: "https://qr.linesh.in/generator", icon: "qr" }
   ],
