@@ -41,7 +41,6 @@
   $("#year").textContent = new Date().getFullYear();
   $("#aiMvpLink").href = S.aiMvp;
   $("#blogLink").href = S.blog;
-  $("#blogLink2").href = S.blog;
   loadPosts();
   $("#emailValue").textContent = S.email;
   $("#emailValue").href = "mailto:" + S.email;
@@ -51,43 +50,22 @@
     ...S.social.map((s) => el("li", {}, el("a", { href: s.url, target: "_blank", rel: "noopener", text: s.label + " ↗" })))
   );
 
-  /* ---------- Latest blog posts ----------
-     Tries the Blogger feed (JSONP), then the WordPress REST API.
-     If neither answers, the "Read the blog" panel stays. */
-  function showPosts(items) {
-    if (!items.length) return;
-    $("#posts").replaceChildren(...items.slice(0, 6).map((p) =>
-      el("li", { class: "post" }, el("a", { href: p.url, target: "_blank", rel: "noopener" }, [
-        p.date && !isNaN(p.date) ? el("time", { datetime: p.date.toISOString(), text: p.date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) }) : null,
-        el("h3", { text: p.title }),
-        p.excerpt ? el("p", { text: p.excerpt }) : null,
-        el("span", { class: "more", text: "Read post ↗" })
+  /* ---------- Blog: posts written on this site (assets/posts.js) ---------- */
+  function loadPosts() {
+    const posts = window.POSTS || [];
+    $("#posts").classList.toggle("single", posts.length === 1);
+    const fmt = (d) => new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    $("#posts").replaceChildren(...posts.slice(0, 3).map((p) =>
+      el("li", { class: "post" }, el("a", { href: `blog/${p.slug}/` }, [
+        el("span", { class: "post-thumb" }, el("img", { src: p.image, alt: p.imageAlt, loading: "lazy" })),
+        el("span", { class: "post-body" }, [
+          el("span", { class: "post-meta" }, [el("time", { datetime: p.date, text: fmt(p.date) }), el("span", { text: " · " + p.readTime })]),
+          el("h3", { text: p.title }),
+          el("p", { text: p.subtitle }),
+          el("span", { class: "more", text: "Read the story →" })
+        ])
       ]))
     ));
-    $("#blogEmpty").hidden = true;
-  }
-  const strip = (html) => (new DOMParser().parseFromString(html || "", "text/html").body.textContent || "").replace(/\s+/g, " ").trim();
-  function loadPosts() {
-    const base = S.blog.replace(/^http:/, location.protocol === "https:" ? "https:" : "http:").replace(/\/$/, "");
-    window.__blogFeed = (data) => {
-      const entries = (data && data.feed && data.feed.entry) || [];
-      showPosts(entries.map((e) => ({
-        title: e.title.$t,
-        url: (e.link.find((l) => l.rel === "alternate") || {}).href || S.blog,
-        date: new Date(e.published.$t),
-        excerpt: strip((e.summary || e.content || {}).$t).slice(0, 220)
-      })));
-    };
-    const s = document.createElement("script");
-    s.src = `${base}/feeds/posts/summary?alt=json-in-script&max-results=6&callback=__blogFeed`;
-    s.async = true;
-    s.onerror = () => {
-      fetch(`${base}/wp-json/wp/v2/posts?per_page=6&_fields=title,link,date,excerpt`)
-        .then((r) => (r.ok ? r.json() : []))
-        .then((list) => showPosts(list.map((p) => ({ title: strip(p.title.rendered), url: p.link, date: new Date(p.date), excerpt: strip(p.excerpt.rendered).slice(0, 220) }))))
-        .catch(() => {});
-    };
-    document.body.append(s);
   }
 
   /* ---------- Career arc ---------- */
