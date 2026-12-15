@@ -46,17 +46,18 @@
     <section class="hero" id="hero">
       <div class="hero-card glass reveal">
         <div class="hero-text">
-        <p class="eyebrow"><span class="dot"></span> <span id="headline">Building Products. Shaping Markets. Driving Growth.</span></p>
-        <h1><span class="hello">Hello,</span> <span class="name">Linesh Thirumangalath</span> <span class="hello">here…</span></h1>
-        <p class="rotator" aria-live="polite">
-          <span class="rot-label">I work on</span>
-          <span class="rot-word" id="rotWord">Product Strategy</span>
-        </p>
-        <ul class="role-chips" id="roleChips"></ul>
-        <div class="hero-actions">
-          <a href="#journey" class="btn btn-primary">See my journey</a>
-          <a href="#contact" class="btn btn-ghost">Get in touch</a>
-        </div>
+          <p class="eyebrow"><span class="dot"></span> <span id="headline">Building Products. Shaping Markets. Driving Growth.</span></p>
+          <h1><span class="hello">Hello, I'm</span> <span class="name">Linesh Thirumangalath</span></h1>
+          <p class="hero-lede" id="heroLede"></p>
+          <p class="rotator" aria-live="polite">
+            <span class="rot-label">Focused on</span>
+            <span class="rot-word" id="rotWord">Product Strategy</span>
+          </p>
+          <div class="hero-actions">
+            <a href="#journey" class="btn btn-primary">See my journey <span aria-hidden="true">→</span></a>
+            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+            <a href="https://www.linkedin.com/in/linesh-thirumangalath-a6605621/" class="btn-icon" id="heroLinkedIn" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+          </div>
         </div>
       </div>
 
@@ -69,24 +70,26 @@
         <p class="kicker">About</p>
         <h2>Product thinking, rooted in people.</h2>
       </div>
-      <div class="bento">
-        <article class="glass tile tile-wide reveal">
+      <div class="about">
+        <article class="glass tile bio reveal">
+          <p class="bio-text" id="bio"></p>
           <h3>Core skills</h3>
           <ul class="pill-list" id="aboutRoles"></ul>
         </article>
-        <article class="glass tile reveal" style="--d:.1s">
-          <h3>Industries</h3>
-          <ul class="pill-list" id="aboutIndustries"></ul>
-        </article>
-        <article class="glass tile reveal" style="--d:.2s">
-          <h3>Off the clock</h3>
-          <ul class="pill-list" id="aboutPassions"></ul>
-        </article>
-        <article class="glass tile tile-wide quote reveal" style="--d:.1s">
-          <svg class="q-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H8c0 2 1 3 3 3v3c-4 0-6-2-6-6V7zm9 0h4v4h-3c0 2 1 3 3 3v3c-4 0-6-2-6-6V7z"/></svg>
-          <blockquote id="quote"></blockquote>
-        </article>
+        <div class="about-side">
+          <article class="glass tile reveal" style="--d:.1s">
+            <h3>Industries</h3>
+            <ul class="pill-list" id="aboutIndustries"></ul>
+          </article>
+          <article class="glass tile reveal" style="--d:.2s">
+            <h3>Off the clock</h3>
+            <ul class="pill-list" id="aboutPassions"></ul>
+          </article>
+        </div>
       </div>
+      <figure class="quote reveal">
+        <blockquote id="quote"></blockquote>
+      </figure>
     </section>
 
     <!-- JOURNEY -->
@@ -140,19 +143,19 @@
       </div>
       <div class="contact-grid">
         <div class="glass contact-card reveal">
-          <span class="c-ico" aria-hidden="true">✉️</span>
+          <span class="c-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
           <span class="c-label">Email</span>
           <a class="c-value" id="emailValue" href="mailto:lineshviswanath@gmail.com">lineshviswanath@gmail.com</a>
           <button class="copy" type="button" data-copy="email" aria-label="Copy email">Copy</button>
         </div>
         <div class="glass contact-card reveal" style="--d:.1s">
-          <span class="c-ico" aria-hidden="true">📞</span>
+          <span class="c-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
           <span class="c-label">Mobile</span>
           <a class="c-value" id="phoneValue" href="tel:+919847494637">+91 98474 94637</a>
           <button class="copy" type="button" data-copy="phone" aria-label="Copy phone number">Copy</button>
         </div>
         <div class="glass contact-card socials reveal" style="--d:.2s">
-          <span class="c-ico" aria-hidden="true">🌐</span>
+          <span class="c-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
           <span class="c-label">Elsewhere</span>
           <ul id="socialList"></ul>
         </div>
