@@ -22,9 +22,11 @@
   pills("#aboutRoles", S.roles);
   pills("#aboutIndustries", S.industries);
   pills("#aboutPassions", S.passions);
+  $("#headline").textContent = S.headline;
   $("#quote").textContent = S.quote;
   $("#year").textContent = new Date().getFullYear();
   $("#aiMvpLink").href = S.aiMvp;
+  $("#blogLink").href = S.blog;
   $("#emailValue").textContent = S.email;
   $("#emailValue").href = "mailto:" + S.email;
   $("#phoneValue").textContent = S.phone;
@@ -33,127 +35,51 @@
     ...S.social.map((s) => el("li", {}, el("a", { href: s.url, target: "_blank", rel: "noopener", text: s.label + " ↗" })))
   );
 
-  /* ---------- Projects ---------- */
-  const all = S.categories.flatMap((c) => c.projects.map((p) => ({ ...p, cat: c })));
-  // "All" shows each project once (some appear under more than one area).
-  const seen = new Set();
-  const allUnique = all.filter((p) => { const k = p.title.toLowerCase(); return seen.has(k) ? false : seen.add(k); });
-
-  const filters = $("#filters");
-  const grid = $("#projectGrid");
-  let current = [];
-
-  const makeChip = (id, label, count) =>
-    el("button", { class: "chip", role: "tab", type: "button", "data-filter": id, "aria-selected": "false" }, [
-      document.createTextNode(label),
-      el("span", { class: "count", text: String(count) })
-    ]);
-  filters.append(makeChip("all", "All", allUnique.length), ...S.categories.map((c) => makeChip(c.id, c.title, c.projects.length)));
-
-  const thumb = (p) => {
-    const wrap = el("div", { class: "thumb" });
-    if (p.img) {
-      const img = el("img", { src: p.img, alt: p.title, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
-      img.addEventListener("error", () => { wrap.classList.add("fallback"); wrap.textContent = p.cat.icon; });
-      wrap.append(img);
-    } else {
-      wrap.classList.add("fallback");
-      wrap.textContent = p.cat.icon;
-    }
-    return wrap;
-  };
-
-  function render(filter) {
-    current = filter === "all" ? allUnique : all.filter((p) => p.cat.id === filter);
-    grid.replaceChildren(
-      ...current.map((p, i) => {
-        const card = el("button", { class: "card glass", type: "button", style: `--i:${Math.min(i, 12) * 0.04}s`, "aria-label": `${p.title}, ${p.cat.title}. Open preview` }, [
-          thumb(p),
-          el("div", { class: "card-body" }, [
-            el("span", { class: "card-tag", text: p.cat.title }),
-            el("h3", { text: p.title }),
-            p.role ? el("span", { class: "role", text: "Role: " + p.role }) : null
-          ]),
-          el("span", { class: "arrow", "aria-hidden": "true", text: "↗" })
-        ]);
-        card.addEventListener("click", () => openLightbox(current.map(toSlide), i));
-        return card;
-      })
-    );
-    filters.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-selected", String(c.dataset.filter === filter)));
-  }
-  const toSlide = (p) => ({ src: p.img, caption: p.title + (p.role ? ` · ${p.role}` : ""), icon: p.cat.icon });
-
-  filters.addEventListener("click", (e) => {
-    const chip = e.target.closest(".chip");
-    if (!chip) return;
-    render(chip.dataset.filter);
-    history.replaceState(null, "", chip.dataset.filter === "all" ? "#work" : "#" + chip.dataset.filter);
-  });
-
-  // Support old-site style deep links, e.g. /#mobile-apps or #wallet-payment
-  const initial = location.hash.slice(1);
-  if (S.categories.some((c) => c.id === initial)) {
-    render(initial);
-    requestAnimationFrame(() => $("#work").scrollIntoView());
-  } else render("all");
-
-  // Cursor-follow highlight on cards
-  grid.addEventListener("pointermove", (e) => {
-    const card = e.target.closest(".card");
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    card.style.setProperty("--my", `${e.clientY - r.top}px`);
-  });
-
-  /* ---------- Gallery ---------- */
-  const gallerySlides = S.gallery.map((src, i) => ({ src, caption: `Gallery · ${i + 1} of ${S.gallery.length}`, icon: "🖼️" }));
-  $("#galleryGrid").append(
-    ...S.gallery.map((src, i) => {
-      const b = el("button", { class: "g-item glass", type: "button", "aria-label": `Open gallery image ${i + 1}` },
-        el("img", { src, alt: `Gallery image ${i + 1}`, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" }));
-      b.addEventListener("click", () => openLightbox(gallerySlides, i));
-      return b;
-    })
+  /* ---------- Career arc ---------- */
+  $("#arc").append(
+    ...S.arc.map((p, i) =>
+      el("li", { class: "arc-step" + (i === S.arc.length - 1 ? " now" : ""), "data-phase": p }, [
+        el("span", { class: "arc-dot", "aria-hidden": "true" }),
+        el("span", { class: "arc-label", text: p })
+      ])
+    )
   );
 
-  /* ---------- Lightbox ---------- */
-  const lb = $("#lightbox"), lbImg = $("#lbImg"), lbCap = $("#lbCap");
-  let slides = [], idx = 0, lastFocus = null;
-  function show() {
-    const s = slides[idx];
-    lbCap.textContent = s.caption;
-    if (s.src) { lbImg.hidden = false; lbImg.src = s.src; lbImg.alt = s.caption; }
-    else { lbImg.hidden = true; lbCap.textContent = `${s.icon}  ${s.caption}`; }
-    $("#lbPrev").hidden = $("#lbNext").hidden = slides.length < 2;
-  }
-  function openLightbox(list, i) {
-    slides = list; idx = i; lastFocus = document.activeElement;
-    show(); lb.hidden = false; document.body.style.overflow = "hidden"; $("#lbClose").focus();
-  }
-  function closeLightbox() { lb.hidden = true; document.body.style.overflow = ""; lastFocus && lastFocus.focus(); }
-  const step = (d) => { idx = (idx + d + slides.length) % slides.length; show(); };
-  $("#lbClose").addEventListener("click", closeLightbox);
-  $("#lbPrev").addEventListener("click", () => step(-1));
-  $("#lbNext").addEventListener("click", () => step(1));
-  lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
-  document.addEventListener("keydown", (e) => {
-    if (lb.hidden) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") step(-1);
-    if (e.key === "ArrowRight") step(1);
-  });
-  let touchX = null;
-  lb.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener("touchend", (e) => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
-    touchX = null;
-  });
+  /* ---------- Timeline ---------- */
+  $("#timeline").append(
+    ...S.journey.map((j, i) =>
+      el("li", { class: "tl-item reveal" + (j.current ? " current" : ""), style: `--d:${Math.min(i, 3) * 0.06}s`, "data-phase": j.phase }, [
+        el("div", { class: "tl-marker", "aria-hidden": "true" }),
+        el("article", { class: "tl-card glass" }, [
+          el("header", { class: "tl-head" }, [
+            el("div", {}, [
+              el("p", { class: "tl-years", text: j.years }),
+              el("h3", { class: "tl-company", text: j.company }),
+              el("p", { class: "tl-place", text: j.place })
+            ]),
+            j.current ? el("span", { class: "badge", text: "Current" }) : el("span", { class: "phase", text: j.phase })
+          ]),
+          el("ul", { class: "tl-roles" },
+            j.roles.map((r) => el("li", {}, [el("strong", { text: r.title }), el("span", { text: r.dates })]))
+          ),
+          el("p", { class: "tl-summary", text: j.summary }),
+          el("ul", { class: "tl-tags" }, j.tags.map((t) => el("li", { text: t })))
+        ])
+      ])
+    )
+  );
 
-  /* ---------- Rotating role ---------- */
+  // Highlight the arc step for the timeline item in view
+  const arcSteps = [...document.querySelectorAll(".arc-step")];
+  const arcSpy = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      arcSteps.forEach((s) => s.classList.toggle("active", s.dataset.phase === en.target.dataset.phase));
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll(".tl-item").forEach((n) => arcSpy.observe(n));
+
+  /* ---------- Rotating skill ---------- */
   const rot = $("#rotWord");
   let r = 0;
   if (!reduceMotion) {

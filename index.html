@@ -30,8 +30,8 @@
     <nav aria-label="Primary">
       <ul class="nav-links" id="navLinks">
         <li><a href="#about">About</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#blog">Blog</a></li>
         <li><a href="#ai-mvp">AI MVP</a></li>
         <li><a href="#contact" class="nav-cta">Let's talk</a></li>
       </ul>
@@ -45,7 +45,7 @@
     <!-- HERO -->
     <section class="hero" id="hero">
       <div class="hero-card glass reveal">
-        <p class="eyebrow"><span class="dot"></span> Product · Fintech · Growth</p>
+        <p class="eyebrow"><span class="dot"></span> <span id="headline">Chief Strategy Officer · Finch Innovate</span></p>
         <h1><span class="hello">Hello,</span> <span class="name">Linesh Thirumangalath</span> <span class="hello">here…</span></h1>
         <p class="rotator" aria-live="polite">
           <span class="rot-label">I work on</span>
@@ -53,7 +53,7 @@
         </p>
         <ul class="role-chips" id="roleChips"></ul>
         <div class="hero-actions">
-          <a href="#work" class="btn btn-primary">Explore my work</a>
+          <a href="#journey" class="btn btn-primary">See my journey</a>
           <a href="#contact" class="btn btn-ghost">Get in touch</a>
         </div>
       </div>
@@ -87,24 +87,37 @@
       </div>
     </section>
 
-    <!-- WORK -->
-    <section class="section" id="work">
+    <!-- JOURNEY -->
+    <section class="section" id="journey">
       <div class="section-head reveal">
-        <p class="kicker">Work</p>
-        <h2>Selected projects</h2>
-        <p class="lede">From mobile banking to 6D theaters. Filter by area, then tap a card to see it up close.</p>
+        <p class="kicker">Career journey</p>
+        <h2>20 years, from code to the C‑suite.</h2>
+        <p class="lede">Software engineering, a decade of IT and digital transformation, then digital banking and fintech strategy.</p>
       </div>
-      <div class="filters glass reveal" role="tablist" aria-label="Filter projects" id="filters"></div>
-      <div class="grid" id="projectGrid" aria-live="polite"></div>
+      <ol class="arc glass reveal" id="arc" aria-label="Career arc"></ol>
+      <ol class="timeline" id="timeline"></ol>
     </section>
 
-    <!-- GALLERY -->
-    <section class="section" id="gallery">
+    <!-- BLOG -->
+    <section class="section" id="blog">
       <div class="section-head reveal">
-        <p class="kicker">Gallery</p>
-        <h2>Moments along the way</h2>
+        <p class="kicker">Blog</p>
+        <h2>From the blog</h2>
       </div>
-      <div class="gallery" id="galleryGrid"></div>
+      <div class="blog glass reveal">
+        <div class="blog-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="blog-url">blog.linesh.in</span>
+          <a class="btn btn-ghost btn-sm" id="blogLink" href="https://blog.linesh.in/" target="_blank" rel="noopener">Open in new tab ↗</a>
+        </div>
+        <div class="blog-frame">
+          <iframe id="blogFrame" src="https://blog.linesh.in/" title="Linesh's blog" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <div class="blog-fallback">
+            <p>The blog couldn't be shown here.</p>
+            <a class="btn btn-primary" href="https://blog.linesh.in/" target="_blank" rel="noopener">Read the blog ↗</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- AI MVP -->
@@ -151,17 +164,6 @@
     <p>© <span id="year">2026</span> Linesh Thirumangalath. All rights reserved.</p>
     <a href="#hero" class="to-top" aria-label="Back to top">↑</a>
   </footer>
-
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
-    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
-    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
-    <figure class="glass lb-frame">
-      <img id="lbImg" alt="" />
-      <figcaption id="lbCap"></figcaption>
-    </figure>
-    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
-  </div>
 
   <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
