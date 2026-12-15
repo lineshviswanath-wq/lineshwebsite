@@ -19,14 +19,6 @@
   /* ---------- Static content ---------- */
   const pills = (id, items) => $(id).append(...items.map((t) => el("li", { text: t })));
   $("#heroLede").textContent = S.lede;
-  $("#infoRole").textContent = S.infoRole;
-
-  /* ---------- Info popover ---------- */
-  const info = $(".info"), infoBtn = $("#infoBtn");
-  const setInfo = (open) => { info.classList.toggle("open", open); infoBtn.setAttribute("aria-expanded", String(open)); };
-  infoBtn.addEventListener("click", (e) => { e.stopPropagation(); setInfo(!info.classList.contains("open")); });
-  document.addEventListener("click", (e) => { if (!info.contains(e.target)) setInfo(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setInfo(false); });
 
   /* ---------- AI utilities ---------- */
   const ICONS = {
