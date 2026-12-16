@@ -221,3 +221,24 @@ figcaption a, .credit a { text-decoration: underline; text-underline-offset: 3px
 .cover.illus img, .inline-figure.illus img { aspect-ratio: auto; height: auto; object-fit: contain; }
 .cover.illus { width: min(900px, calc(100% - 32px)); }
 .series { font-size: .95rem; color: var(--muted); font-style: italic; text-align: center; }
+
+/* Claimed vs. experienced table */
+.gap-table { margin: 2em 0 !important; padding: clamp(18px, 3vw, 28px); border-radius: var(--radius); background: var(--soft); border: 1px solid var(--line); display: grid; gap: 10px; }
+.gap-head, .gap-row { display: grid; grid-template-columns: 1fr 34px 1fr; gap: 10px; align-items: stretch; }
+.gap-head span:not(:empty) { padding: 10px 16px; border-radius: 12px; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; text-align: center; color: #fff; }
+.gap-head span:first-child { background: var(--ink); }
+.gap-head span:last-child { background: linear-gradient(120deg, #c03f8a, var(--accent-3)); }
+.gap-row span.claim, .gap-row span.real { padding: 14px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 1rem; line-height: 1.45; color: var(--ink); box-shadow: 0 1px 2px rgba(21,20,43,.04); }
+.gap-row .neq { align-self: center; justify-self: center; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #0b0b1a; background: var(--grad); }
+.gap-foot { margin: 6px 0 0 !important; text-align: center; font-weight: 800; color: #c03f8a; }
+@media (max-width: 560px) {
+  .gap-head { display: none; }
+  .gap-row { grid-template-columns: 1fr; gap: 6px; padding-bottom: 6px; }
+  .gap-row .neq { width: 26px; height: 26px; font-size: .85rem; }
+  .gap-row + .gap-row { margin-top: 10px; padding-top: 14px; border-top: 1px dashed #d6d4e6; }
+  .gap-row span.claim::before { content: "Claimed"; display: block; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .gap-row span.real::before { content: "Experienced"; display: block; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #c03f8a; }
+}
+/* Perception map */
+.pmap { margin: 2.2em 0 !important; padding: clamp(14px, 3vw, 26px); border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.pmap svg { width: 100%; height: auto; display: block; }
