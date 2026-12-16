@@ -11,8 +11,8 @@ window.POSTS = [
     date: "2026-12-16",
     readTime: "6 min read",
     tags: ["Product Management", "Positioning", "Credibility"],
-    image: "assets/blog/positioning-vs-perception/thumb.jpg",
-    imageAlt: "A members-only door with a velvet rope: what they claim versus what I saw"
+    image: "https://images.unsplash.com/photo-1776982298320-888d9f0ee1cd?auto=format&fit=crop&w=1200&q=75",
+    imageAlt: "A grand entrance with a red carpet and velvet ropes"
   },
   {
     slug: "when-my-concern-becomes-everyones-concern",
