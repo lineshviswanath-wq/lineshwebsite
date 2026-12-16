@@ -216,3 +216,8 @@ figcaption a, .credit a { text-decoration: underline; text-underline-offset: 3px
 .prose .said { line-height: 1.5; }
 .more-blogs .btn { white-space: normal; text-align: center; justify-content: center; }
 @media (max-width: 760px) { .prose .said { font-size: 1.18rem; } .more-blogs .btn { width: 100%; } }
+
+/* Illustrations: show the whole image, never crop */
+.cover.illus img, .inline-figure.illus img { aspect-ratio: auto; height: auto; object-fit: contain; }
+.cover.illus { width: min(900px, calc(100% - 32px)); }
+.series { font-size: .95rem; color: var(--muted); font-style: italic; text-align: center; }

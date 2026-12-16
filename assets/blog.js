@@ -19,7 +19,7 @@
     list.innerHTML = P.map((p, i) => `
       <li class="card${i === 0 ? " featured" : ""}">
         <a href="${root}blog/${esc(p.slug)}/">
-          <div class="thumb"><img src="${esc(p.image)}" alt="${esc(p.imageAlt)}" loading="${i === 0 ? "eager" : "lazy"}" /></div>
+          <div class="thumb"><img src="${esc(/^https?:/.test(p.image) ? p.image : root + p.image)}" alt="${esc(p.imageAlt)}" loading="${i === 0 ? "eager" : "lazy"}" /></div>
           <div class="body">
             <div class="meta"><time datetime="${esc(p.date)}">${fmt(p.date)}</time><span class="sep"></span><span>${esc(p.readTime)}</span></div>
             <h2>${esc(p.title)}</h2>
