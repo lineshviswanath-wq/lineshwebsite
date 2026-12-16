@@ -161,7 +161,6 @@ figcaption a, .credit a { text-decoration: underline; text-underline-offset: 3px
 
 .inline-figure { margin: 2.2em 0 !important; }
 .inline-figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-sm); background: var(--soft); }
-@media (min-width: 1000px) { .inline-figure.wide { margin-left: -90px !important; margin-right: -90px !important; } }
 
 .triad { margin: 2em 0 !important; padding: 28px 30px; border-radius: var(--radius); background: var(--ink); color: #fff; display: grid; gap: 6px; }
 .triad p { color: #fff; font-size: 1.2rem; font-weight: 700; line-height: 1.5; }
@@ -243,17 +242,10 @@ figcaption a, .credit a { text-decoration: underline; text-underline-offset: 3px
 .pmap { margin: 2.2em 0 !important; padding: clamp(14px, 3vw, 26px); border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
 .pmap svg { width: 100%; height: auto; display: block; }
 
-/* ---------- One aligned column on post pages ----------
-   Text: 700px. Cover, photos, tables and diagrams: the same 880px column, centred on the text. */
-.cover, .cover.illus { width: min(880px, calc(100% - 32px)); }
+/* ---------- One aligned column on post pages ---------- */
 .cover img { aspect-ratio: 16 / 9; }
-.after { width: min(880px, calc(100% - 32px)); }
 .inline-figure.wide, .gap-table, .pmap { margin-left: 0 !important; margin-right: 0 !important; }
-@media (min-width: 1000px) {
-  .inline-figure.wide, .gap-table, .pmap { margin-left: -90px !important; margin-right: -90px !important; }
-}
 figcaption { max-width: 700px; margin-left: auto; margin-right: auto; }
-@media (max-width: 999px) { .cover, .cover.illus, .after { width: min(700px, calc(100% - 32px)); } }
 .inline-figure img { aspect-ratio: 16 / 9; }
 .inline-figure.illus img { aspect-ratio: auto; }
 /* No drop cap: keeps the opening paragraph flush with the text column */
@@ -268,3 +260,8 @@ figcaption { max-width: 700px; margin-left: auto; margin-right: auto; }
   .card h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); }
   .card.featured h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
 }
+
+/* Images line up exactly with the text: cover, photos, tables and diagrams
+   all use the text column width, at every screen size. */
+.cover, .cover.illus, .after { width: min(700px, calc(100% - 32px)) !important; }
+.inline-figure, .inline-figure.wide, .gap-table, .pmap, .compare, .triad, .takeaways, .closing { margin-left: 0 !important; margin-right: 0 !important; }
