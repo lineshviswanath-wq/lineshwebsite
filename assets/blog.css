@@ -242,3 +242,29 @@ figcaption a, .credit a { text-decoration: underline; text-underline-offset: 3px
 /* Perception map */
 .pmap { margin: 2.2em 0 !important; padding: clamp(14px, 3vw, 26px); border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
 .pmap svg { width: 100%; height: auto; display: block; }
+
+/* ---------- One aligned column on post pages ----------
+   Text: 700px. Cover, photos, tables and diagrams: the same 880px column, centred on the text. */
+.cover, .cover.illus { width: min(880px, calc(100% - 32px)); }
+.cover img { aspect-ratio: 16 / 9; }
+.after { width: min(880px, calc(100% - 32px)); }
+.inline-figure.wide, .gap-table, .pmap { margin-left: 0 !important; margin-right: 0 !important; }
+@media (min-width: 1000px) {
+  .inline-figure.wide, .gap-table, .pmap { margin-left: -90px !important; margin-right: -90px !important; }
+}
+figcaption { max-width: 700px; margin-left: auto; margin-right: auto; }
+@media (max-width: 999px) { .cover, .cover.illus, .after { width: min(700px, calc(100% - 32px)); } }
+.inline-figure img { aspect-ratio: 16 / 9; }
+.inline-figure.illus img { aspect-ratio: auto; }
+/* No drop cap: keeps the opening paragraph flush with the text column */
+.prose .lead::first-letter { float: none; font: inherit; margin: 0; background: none; color: inherit; -webkit-background-clip: border-box; background-clip: border-box; }
+
+/* Blog index: every story is a full-width horizontal card, so the list lines up whatever the count */
+.cards { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+@media (min-width: 900px) {
+  .card a { flex-direction: row; }
+  .card .thumb, .card.featured .thumb { flex: 0 0 46%; aspect-ratio: 16 / 10; min-height: 0; }
+  .card .body { padding: 34px 40px; justify-content: center; }
+  .card h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); }
+  .card.featured h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+}
