@@ -5,6 +5,16 @@
  */
 window.POSTS = [
   {
+    slug: "positioning-vs-perception",
+    title: "Positioning vs. Perception: What a “C-Suite Only” Community Taught Me",
+    subtitle: "How a “C-suite only” community, two phone calls and a few years taught me that positioning only works when it matches what people actually see.",
+    date: "2026-12-16",
+    readTime: "6 min read",
+    tags: ["Product Management", "Positioning", "Credibility"],
+    image: "assets/blog/positioning-vs-perception/thumb.jpg",
+    imageAlt: "A members-only door with a velvet rope: what they claim versus what I saw"
+  },
+  {
     slug: "when-my-concern-becomes-everyones-concern",
     title: "A Small Gift, A Big Lesson: When “My Concern” Becomes “Everyone’s Concern”",
     subtitle: "How one farewell gift taught me to separate what happened from what someone says happened.",
