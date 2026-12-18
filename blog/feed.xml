@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Linesh Thirumangalath · Blog</title>
+    <link>https://www.linesh.in/blog/</link>
+    <atom:link href="https://www.linesh.in/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Product management, positioning, strategy and leadership lessons from twenty years of corporate life.</description>
+    <language>en-in</language>
+    <item>
+      <title>Positioning vs. Perception: What a “C-Suite Only” Community Taught Me</title>
+      <link>https://www.linesh.in/blog/positioning-vs-perception/</link>
+      <guid>https://www.linesh.in/blog/positioning-vs-perception/</guid>
+      <pubDate>Wed, 16 Dec 2026 03:30:00 GMT</pubDate>
+      <description>How a “C-suite only” community, two phone calls and a few years taught me that positioning only works when it matches what people actually see.</description>
+      <category>Product Management</category>
+      <category>Positioning</category>
+      <category>Credibility</category>
+    </item>
+    <item>
+      <title>A Small Gift, A Big Lesson: When “My Concern” Becomes “Everyone’s Concern”</title>
+      <link>https://www.linesh.in/blog/when-my-concern-becomes-everyones-concern/</link>
+      <guid>https://www.linesh.in/blog/when-my-concern-becomes-everyones-concern/</guid>
+      <pubDate>Tue, 15 Dec 2026 03:30:00 GMT</pubDate>
+      <description>How one farewell gift taught me to separate what happened from what someone says happened.</description>
+      <category>Leadership</category>
+      <category>Workplace</category>
+      <category>Communication</category>
+    </item>
+  </channel>
+</rss>

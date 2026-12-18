@@ -292,3 +292,9 @@ h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800; letter-spacing:
   .posts.single .post p { font-size: 1.02rem; }
   .posts.single .post .more { margin-top: 6px; }
 }
+
+/* Footer navigation */
+.footer { gap: 16px; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.foot-nav a:hover { color: var(--text); }
+@media (max-width: 760px) { .footer { flex-direction: column; align-items: flex-start; gap: 14px; } }

@@ -136,7 +136,11 @@
     if (e.target.closest("a") && links.classList.contains("open")) menuBtn.click();
   });
 
-  const navMap = new Map([...links.querySelectorAll("a")].map((a) => [a.getAttribute("href").slice(1), a]));
+  // Section links highlight while their section is in view; Home lights up on the hero.
+  const navMap = new Map([...links.querySelectorAll("a")].map((a) => {
+    const href = a.getAttribute("href");
+    return [href.startsWith("#") ? href.slice(1) : a.classList.contains("home-link") ? "hero" : href, a];
+  }));
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
