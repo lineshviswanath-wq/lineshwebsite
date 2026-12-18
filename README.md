@@ -33,3 +33,7 @@ New posts are written on this site; older ones stay on blog.linesh.in.
 To add a post:
 1. Copy `blog/when-my-concern-becomes-everyones-concern/` to `blog/<new-slug>/` and replace the text, title, meta tags and images.
 2. Add an entry at the top of `window.POSTS` in `assets/posts.js` (slug, title, subtitle, date, read time, tags, thumbnail image). The home page and `blog/` list pick it up automatically.
+
+## SEO
+
+After adding or editing a blog post in `assets/posts.js`, run `node scripts/seo-build.js` to refresh the static post links, structured data, sitemap.xml and blog/feed.xml. See docs/SEO.md for the keyword plan.
