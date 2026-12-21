@@ -6,7 +6,7 @@ window.SITE = {
   name: "Linesh Thirumangalath",
   headline: "Building Products. Shaping Markets. Driving Growth.",
   lede: "C-Suite Strategist | Shaping the Future of Global FinTech",
-  ledeCreds: "Product Management, IIM Kozhikode | AI-Driven Marketing & Growth, IIM Visakhapatnam",
+  ledeCreds: "IIM Kozhikode | IIM Visakhapatnam",
   roles: ["Product Strategy", "Fintech Strategy", "Go-to-Market", "Product Positioning", "Customer Experience", "Digital Growth", "AI for Product & Marketing"],
   passions: ["Bibliophile", "Cinephile"],
   industries: ["BFSI", "Retail", "Digital Learning", "Digital Media & Entertainment"],
