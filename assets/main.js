@@ -33,7 +33,8 @@
     ]));
   }));
   pills("#aboutRoles", S.roles);
-  $("#aboutCerts").append(...S.certifications.map((c) =>
+  const certs = $("#aboutCerts");
+  if (certs && Array.isArray(S.certifications)) certs.append(...S.certifications.map((c) =>
     el("li", { class: "cert" }, [
       el("span", { class: "cert-badge", "aria-hidden": "true", text: "IIM" }),
       el("span", { class: "cert-body" }, [el("strong", { text: c.school }), el("span", { text: c.programme })])
