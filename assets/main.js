@@ -114,15 +114,6 @@
   document.querySelectorAll(".tl-item").forEach((n) => arcSpy.observe(n));
 
   /* ---------- Rotating skill ---------- */
-  const rot = $("#rotWord");
-  let r = 0;
-  if (!reduceMotion) {
-    setInterval(() => {
-      rot.classList.add("out");
-      setTimeout(() => { r = (r + 1) % S.roles.length; rot.textContent = S.roles[r]; rot.classList.remove("out"); }, 350);
-    }, 2600);
-  }
-
   /* ---------- Nav: scroll state, mobile menu, active link ---------- */
   const nav = $(".nav"), menuBtn = $("#menuBtn"), links = $("#navLinks");
   const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 20);
