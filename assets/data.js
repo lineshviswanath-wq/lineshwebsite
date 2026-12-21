@@ -5,7 +5,8 @@
 window.SITE = {
   name: "Linesh Thirumangalath",
   headline: "Building Products. Shaping Markets. Driving Growth.",
-  lede: "Strategy leader with 20 years of turning technology into banking, fintech and customer experiences that scale.",
+  lede: "Chief Strategy Officer / Building Global Regtech Platform",
+  ledeCreds: "Product Management, IIM Kozhikode | AI-Driven Marketing & Growth, IIM Visakhapatnam",
   roles: ["Product Strategy", "Fintech Strategy", "Go-to-Market", "Product Positioning", "Customer Experience", "Digital Growth", "AI for Product & Marketing"],
   // Executive education, newest first
   certifications: [

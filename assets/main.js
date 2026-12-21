@@ -18,7 +18,10 @@
 
   /* ---------- Static content ---------- */
   const pills = (id, items) => $(id).append(...items.map((t) => el("li", { text: t })));
-  $("#heroLede").textContent = S.lede;
+  $("#heroLede").replaceChildren(
+    el("span", { class: "lede-title", text: S.lede }),
+    S.ledeCreds ? el("span", { class: "lede-creds", text: S.ledeCreds }) : null
+  );
 
   /* ---------- AI utilities ---------- */
   const ICONS = {
@@ -32,7 +35,6 @@
       el("span", { class: "util-go", "aria-hidden": "true", text: "↗" })
     ]));
   }));
-  pills("#aboutRoles", S.roles);
   const certs = $("#aboutCerts");
   if (certs && Array.isArray(S.certifications)) certs.append(...S.certifications.map((c) =>
     el("li", { class: "cert" }, [
