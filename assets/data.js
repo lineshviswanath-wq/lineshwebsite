@@ -8,11 +8,6 @@ window.SITE = {
   lede: "C-Suite Strategist | Shaping the Future of Global FinTech",
   ledeCreds: "Product Management, IIM Kozhikode | AI-Driven Marketing & Growth, IIM Visakhapatnam",
   roles: ["Product Strategy", "Fintech Strategy", "Go-to-Market", "Product Positioning", "Customer Experience", "Digital Growth", "AI for Product & Marketing"],
-  // Executive education, newest first
-  certifications: [
-    { school: "IIM Visakhapatnam", programme: "Executive Certificate Programme in AI-Driven Marketing & Digital Growth" },
-    { school: "IIM Kozhikode", programme: "Professional Certificate Programme in Product Management" }
-  ],
   passions: ["Bibliophile", "Cinephile"],
   industries: ["BFSI", "Retail", "Digital Learning", "Digital Media & Entertainment"],
   // TODO: complete the second half of the quote from the original site.
