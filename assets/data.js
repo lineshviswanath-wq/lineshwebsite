@@ -6,8 +6,12 @@ window.SITE = {
   name: "Linesh Thirumangalath",
   headline: "Building Products. Shaping Markets. Driving Growth.",
   lede: "Strategy leader with 20 years of turning technology into banking, fintech and customer experiences that scale.",
-  bio: "I work where strategy, product and market meet. Over two decades I've gone from writing code to leading enterprise IT and digital transformation, shaping digital banking journeys, running banking solutions practices and now steering strategy at the C-suite table. My craft is turning complex technology into products customers love and businesses can scale.",
   roles: ["Product Strategy", "Fintech Strategy", "Go-to-Market", "Product Positioning", "Customer Experience", "Digital Growth", "AI for Product & Marketing"],
+  // Executive education, newest first
+  certifications: [
+    { school: "IIM Visakhapatnam", programme: "Executive Certificate Programme in AI-Driven Marketing & Digital Growth" },
+    { school: "IIM Kozhikode", programme: "Professional Certificate Programme in Product Management" }
+  ],
   passions: ["Bibliophile", "Cinephile"],
   industries: ["BFSI", "Retail", "Digital Learning", "Digital Media & Entertainment"],
   // TODO: complete the second half of the quote from the original site.
