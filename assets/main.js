@@ -32,8 +32,13 @@
       el("span", { class: "util-go", "aria-hidden": "true", text: "↗" })
     ]));
   }));
-  $("#bio").textContent = S.bio;
   pills("#aboutRoles", S.roles);
+  $("#aboutCerts").append(...S.certifications.map((c) =>
+    el("li", { class: "cert" }, [
+      el("span", { class: "cert-badge", "aria-hidden": "true", text: "IIM" }),
+      el("span", { class: "cert-body" }, [el("strong", { text: c.school }), el("span", { text: c.programme })])
+    ])
+  ));
   pills("#aboutIndustries", S.industries);
   pills("#aboutPassions", S.passions);
   $("#headline").textContent = S.headline;
