@@ -1,10 +1,10 @@
-/* Product POP page: LinkedIn links (from data.js) and the mobile menu. */
+/* Product POP page: Instagram links (from data.js) and the mobile menu. */
 (() => {
   "use strict";
-  const url = (window.SITE && window.SITE.productPop && window.SITE.productPop.linkedin) || "";
-  document.querySelectorAll("[data-pop-linkedin]").forEach((a) => {
-    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
-    else a.querySelector("span").textContent = "LinkedIn page coming soon";
+  const url = (window.SITE && window.SITE.productPop && window.SITE.productPop.instagram) || "";
+  document.querySelectorAll("[data-pop-instagram]").forEach((a) => {
+    if (!url) return;
+    a.href = url; a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();

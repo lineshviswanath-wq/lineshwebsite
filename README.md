@@ -40,4 +40,4 @@ After adding or editing a blog post in `assets/posts.js`, run `node scripts/seo-
 
 ## Product POP page
 
-`product-pop/index.html` uses the Product POP brand (`assets/product-pop.css`). Set its LinkedIn address once in `assets/data.js` under `productPop.linkedin`; both buttons pick it up. The badge-style menu item, shared by every page, is in `assets/pop-nav.css`.
+`product-pop/index.html` uses the Product POP brand (`assets/product-pop.css`). Set its Instagram address once in `assets/data.js` under `productPop.instagram`; both buttons pick it up. The badge-style menu item, shared by every page, is in `assets/pop-nav.css`.

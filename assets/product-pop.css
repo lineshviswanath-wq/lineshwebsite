@@ -18,7 +18,7 @@ h1, h2 { font-family: var(--pp-head); font-weight: 900; font-style: italic; text
 .pp-btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border-radius: 18px; font: 700 1.05rem/1.2 var(--pp-head); color: var(--pp-navy); background: var(--pp-yellow); transition: transform .3s var(--ease); }
 .pp-btn svg { width: 20px; height: 20px; flex: none; }
 .pp-btn[href]:hover { transform: rotate(-2deg) scale(1.03); }
-.pp-btn:not([href]) { opacity: .75; cursor: default; }
+.pp-btn[hidden] { display: none; }
 
 /* Hero */
 .pp-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: 140px 0 80px; }
