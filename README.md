@@ -37,3 +37,7 @@ To add a post:
 ## SEO
 
 After adding or editing a blog post in `assets/posts.js`, run `node scripts/seo-build.js` to refresh the static post links, structured data, sitemap.xml and blog/feed.xml. See docs/SEO.md for the keyword plan.
+
+## Product POP page
+
+`product-pop/index.html` uses the Product POP brand (`assets/product-pop.css`). Set its Instagram address once in `assets/data.js` under `productPop.instagram`; both buttons pick it up. The badge-style menu item, shared by every page, is in `assets/pop-nav.css`.

@@ -142,6 +142,7 @@ const latest = POSTS.map((p) => p.updated || p.date).sort().pop() || new Date().
 const urls = [
   [`${SITE_URL}/`, latest, "1.0"],
   [`${SITE_URL}/blog/`, latest, "0.9"],
+  [`${SITE_URL}/product-pop/`, "2026-12-28", "0.9"],
   ...POSTS.map((p) => [postUrl(p), p.updated || p.date, "0.8"])
 ];
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>

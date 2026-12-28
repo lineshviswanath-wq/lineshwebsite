@@ -1,0 +1,36 @@
+/* Product POP menu item: a small version of the Product POP badge.
+   Shared by every page, so it looks the same on the dark and the white pages. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,800&text=PRODUCTPOP!&display=swap");
+
+.nav-links .pop-link,
+.nav-links .pop-link:hover,
+.nav-links .pop-link[aria-current] {
+  display: inline-flex; align-items: center; margin: 0 6px; padding: 6px 2px;
+  background: none; border-radius: 12px;
+  font: italic 800 .8rem/1 "Poppins", "Plus Jakarta Sans", sans-serif; letter-spacing: .01em; white-space: nowrap;
+}
+.pop-link span { display: block; padding: 7px 9px; transform: rotate(-5deg); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.pop-link .pp-a { color: #01124f; background: linear-gradient(90deg, #ffd21f, #ffb400); border-radius: 9px; }
+.pop-link .pp-b { position: relative; z-index: 1; margin: 6px 0 0 -5px; color: #fff; background: linear-gradient(90deg, #f0480c, #ff0a78); border-radius: 9px 9px 9px 3px; }
+.pop-link:hover .pp-a { transform: rotate(-8deg) translateY(-2px); }
+.pop-link:hover .pp-b { transform: rotate(-2deg) translateY(1px) scale(1.06); }
+.pop-link[aria-current] .pp-b { box-shadow: 0 0 0 2px #fff; }
+
+@media (max-width: 960px) and (min-width: 761px) {
+  .nav-links a:not(.pop-link):not(.nav-cta) { padding-left: 9px; padding-right: 9px; }
+  .nav .brand-name { display: none; }
+}
+@media (max-width: 760px) {
+  .nav-links .pop-link { align-self: flex-start; }
+}
+@media (max-width: 480px) {
+  /* Blog pages keep their links in one row on phones */
+  .nav:not(.glass) .nav-links { gap: 0; }
+  .nav:not(.glass) .pop-link { font-size: .66rem; margin: 0 2px; }
+  .nav:not(.glass) .pop-link span { padding: 6px 6px; }
+  .nav:not(.glass) .nav-links a:not(.pop-link) { padding: 8px; font-size: .84rem; white-space: nowrap; }
+}
+@media (max-width: 385px) {
+  /* The avatar already links home, so drop the Home text on the smallest phones */
+  .nav:not(.glass) .home-link { display: none; }
+}
