@@ -20,6 +20,8 @@ window.SITE = {
     { title: "QR Code Generator", desc: "Generate QR codes in seconds.", url: "https://qr.linesh.in/generator", icon: "qr" }
   ],
   blog: "http://blog.linesh.in/",
+  // Product POP LinkedIn page. While empty, the buttons on /product-pop/ say "coming soon".
+  productPop: { linkedin: "" },
   social: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/linesh-thirumangalath-a6605621/" },
     { label: "Facebook", url: "https://www.facebook.com/linesh.viswanath" },
